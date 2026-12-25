@@ -1,26 +1,31 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RTI Staff Audio Studio</title>
-<meta name=referrer content=no-referrer><link rel=stylesheet href=studio.css>
-<header><strong><em>ıllı</em> RTI Staff Audio Studio</strong><a href="#review">Give feedback ↗</a></header>
-<div class=hero><div><small>VOICE LAB &nbsp; / &nbsp; 01</small><h1>Give your words<br>a <i>voice.</i></h1></div><div id=wave aria-hidden=true></div></div>
-<main><section><div class=line><h2>Script</h2><select aria-label="Language" id=lang><option value=hi>हिन्दी</option><option value=en>English (US)</option><option value=fr>Français</option><option value=es>Español</option><option value=de>Deutsch</option><option value=ja>日本語</option></select></div>
-<nav id=modes><button>Natural</button><button>Story</button><button>Intimate</button><button>Podcast</button></nav>
-<textarea maxlength=1200 id=script aria-label="Script"></textarea>
-<div class=line><button id=example>Load example</button><small id=count></small></div><p id=tip></p>
-<hr><h2>Quick listen</h2><p>Browser speech uses voices on your device. Some voices send text to a speech provider. Use a non-sensitive script.</p>
-<div class=line><label>Voice A<select id=a></select></label><label id=second>Voice B<select id=b></select></label></div>
-<div class=line><button class=primary id=play>▶ &nbsp; Play preview</button><button id=stop>■ Stop</button></div><p role=status id=status></p></section>
-<aside><section><small>WAV &nbsp; / &nbsp; COLAB T4</small><h2>Studio render</h2>
+<meta name=referrer content=no-referrer><link rel="icon" href="rti.png"><link rel=stylesheet href=studio.css?v=3>
+<header><strong><a href="https://rtieducation.com/" aria-label="Rama Technical Institute home"><img width="54" height="54" src="rti.png" alt="Rama Technical Institute"></a> RTI Staff Audio Studio</strong><a href="#review">Give feedback ↗</a></header>
+<main>
+<aside id=settings><section><small>WAV &nbsp; / &nbsp; COLAB T4</small><h2>Voice settings</h2>
+<label>Language<select aria-label="Language" id=lang><option value=hi>हिन्दी</option><option value=en>English (US)</option><option value=fr>Français</option><option value=es>Español</option><option value=de>Deutsch</option><option value=ja>日本語</option></select></label>
 <label>Model<select id=model><option value=kokoro>Kokoro · voice library</option><option value=chatter>Chatterbox Multilingual</option></select></label>
 <div class=line><label>Speaker A<select id=va></select></label><label id=vbLabel>Speaker B<select id=vb></select></label></div>
 <p id=info></p>
 <label>Speed <output id=value></output><input type=range min=75 max=125 value=100 id=rate></label>
-<button class=primary id=save>↓ &nbsp; Download script job</button>
+<hr><h2 id=preview>Device preview</h2>
+<div class=line><label>Voice A<select id=a></select></label><label id=second>Voice B<select id=b></select></label></div>
+<p>Device voices differ from model voices. Some send text to a speech provider. Use a non-sensitive script.</p></section></aside>
+<div class=center><section id=editor><div class=line><div><small>TEXT TO SPEECH</small><h2>अपनी स्क्रिप्ट लिखें</h2></div><div id=wave aria-hidden=true></div></div>
+<nav id=modes><button>Natural</button><button>Story</button><button>Intimate</button><button>Podcast</button></nav>
+<textarea maxlength=1200 id=script aria-label="Script"></textarea>
+<div class=line><button id=example>Load example</button><small id=count></small></div><p id=tip></p>
+<p id=warning role=status></p><div class=line><button class=primary id=play>▶ &nbsp; Play preview</button><button id=stop>■ Stop</button></div><p role=status id=status></p>
+<hr><h2 id=render>Generate WAV</h2>
+<button class=primary id=save>↓ &nbsp; Download Colab job</button>
 <p id=message role=status></p>
 <details open><summary>Generate your WAV</summary><ol><li>Save your job and the <a href="RTI.ipynb" download>render notebook</a>.</li><li>Upload the notebook to your own <a href="https://colab.research.google.com/" target=_blank rel=noopener>Google Colab</a>. Choose T4.</li><li>Run all cells, select the job JSON and download the WAV. Free GPUs depend on availability.</li></ol></details>
-<label>Listen to a finished WAV<input type=file id=file accept="audio/wav"></label><audio id=result controls hidden></audio></section></aside></main>
+<label>Listen to a finished WAV<input type=file id=file accept="audio/wav"></label><audio id=result controls hidden></audio></section></div>
+<div class="links"><small>WORKSPACE</small><a href="#editor">✎ &nbsp; Script</a><a href="#settings">☷ &nbsp; Settings</a><a href="#preview">▷ &nbsp; Preview</a><a href="#render">↓ &nbsp; Render</a><a href="#file">♫ &nbsp; Listen</a><a href="#review">☆ &nbsp; Feedback</a><a href="#courses">▤ &nbsp; Courses</a></div>
+</main>
 <section id=review><h2>How did it sound?</h2><p>Choose what you heard. No script or audio is attached. Copy your review for a private message, or open a public GitHub issue and review it before posting.</p>
 <div class=line><select aria-label="Reviewed engine" id=heard><option>Browser preview</option><option>Kokoro WAV</option><option>Chatterbox WAV</option></select><select aria-label=Rating id=rating><option>5 · Excellent</option><option>4 · Good</option><option>3 · Okay</option><option>2 · Needs work</option><option>1 · Poor</option></select></div>
 <textarea id=notes maxlength=400 placeholder="Pronunciation, pauses, tone… Please omit personal details." aria-label=Feedback></textarea>
 <div class=line><button id=copy>Copy review</button><a id=issue target=_blank rel=noopener>Review on GitHub ↗</a></div><p id=copied role=status></p></section>
-<footer>RTI Staff Audio Studio &nbsp; · &nbsp; <a href="https://github.com/getnomore/rti-staff-audio-studio#models">Models & licenses</a> &nbsp; · &nbsp; Voice only</footer>
-<script src=studio.js></script></html>
+<section id="courses"><small>RAMA TECHNICAL INSTITUTE · GORAKHPUR</small><div class=line><h2>Popular courses</h2><a href="https://rtieducation.com/courses.html">All courses ↗</a></div><div class=tiles><a class="tile" href="https://rtieducation.com/course.html?id=adca" target="_blank" rel="noopener"><span>ADCA ↗</span><strong>Advance Diploma in Computer Application</strong></a><a class="tile" href="https://rtieducation.com/course.html?id=dca" target="_blank" rel="noopener"><span>DCA ↗</span><strong>Diploma in Computer Application</strong></a><a class="tile" href="https://rtieducation.com/course.html?id=ccfa" target="_blank" rel="noopener"><span>CCFA ↗</span><strong>Certificate in Computerized Financial Accounting</strong></a><a class="tile" href="https://rtieducation.com/course.html?id=dtp" target="_blank" rel="noopener"><span>DTP ↗</span><strong>Desktop Publishing (DTP)</strong></a></div></section><footer>RTI Staff Audio Studio &nbsp; · &nbsp; <a href="https://github.com/getnomore/rti-staff-audio-studio#models">Models & licenses</a> &nbsp; · &nbsp; Voice only</footer>
+<script src=studio.js?v=3></script></html>
