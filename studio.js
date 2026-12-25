@@ -40,19 +40,22 @@ for(let x of $('modes').children)x.onclick=()=>{
 lang.onchange=()=>{stop();options();if(Object.values(examples).some(([a,b])=>[a+' '+b,'A: '+a+'\nB: '+b].includes(txt.value)))example()}
 model.onchange=()=>{if(mode==='Podcast'&&model.value==='chatter'){$('message').textContent='Podcast requires two voices. Select Kokoro in Hindi, English or Spanish.'}options()}
 $('rate').oninput=()=>$('value').textContent=+$('rate').value/100+'×'
+function spoken(text){
+ return lang.value==='hi'?text.replace(/\bRAMA\s+Technical\s+Institute\b/gi,'रमा टेक्निकल इंस्टिट्यूट').replace(/\bRAMA\b/g,'रमा'):text
+}
 function lines(){
  const label=/(^|\s)(?:(?:speaker|host|वक्ता|स्पीकर|होस्ट)\s*)?[\[(]?\s*(ए|बी|A|B|१|२|1|2)\s*[\])]?\s*[:：ः\-–—]\s*/giu
  let text=txt.value.trim(),marks=[...text.matchAll(label)]
  if(!text)throw Error('Enter a script first.')
  if(!marks.length){
   if(mode==='Podcast')throw Error('Use A: and B: or ए: and बी: before each turn.')
-  return text.split(/\n+/).filter(x=>x.trim()).map(text=>({speaker:'A',text}))
+  return text.split(/\n+/).filter(x=>x.trim()).map(text=>({speaker:'A',text:spoken(text)}))
  }
  if(mode!=='Podcast')throw Error('Speaker labels detected. Select Podcast to use two voices.')
  if(marks[0].index!==0)throw Error('Start the first turn with A: or B:.')
  let rows=marks.map((m,i)=>({speaker:/^(a|ए|1|१)$/i.test(m[2])?'A':'B',text:text.slice(m.index+m[0].length,marks[i+1]?.index).trim()}))
  if(rows.some(r=>!r.text)||new Set(rows.map(r=>r.speaker)).size!==2)throw Error('Add spoken words for both A and B.')
- return rows
+ return rows.map(r=>({...r,text:spoken(r.text)}))
 }
 function canPreview(){
  let a=list[$('a').value],b=list[$('b').value]
